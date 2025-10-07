@@ -1,0 +1,15 @@
+# Music Wave - Piano Tuning & Maintenance
+# Robots.txt for Search Engine Optimization
+
+User-agent: *
+Allow: /
+
+# Important pages crawled with priority
+Crawl-delay: 0
+
+# Exclude resource directories from crawling
+Disallow: /css/
+Disallow: /js/
+
+# TODO: Change to your actual site URL
+Sitemap: https://musicwave.jpn.com/sitemap.xml

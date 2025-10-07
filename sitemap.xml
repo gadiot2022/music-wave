@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <!--
+    Music Wave - Piano Tuning & Maintenance
+    Sitemap for Search Engine Optimization
+
+    TODO: Change https://musicwave.jpn.com/ to your actual URL
+  -->
+
+    <url>
+        <loc>https://musicwave.jpn.com/</loc>
+        <lastmod>2025-10-08</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>1.0</priority>
+    </url>
+
+    <!--
+    Single Page Application
+    All sections are included in the main page (/)
+    Sections:
+    - #pc01 (HOME)
+    - #pc02 (CONCEPT)
+    - #pc03 (SERVICE)
+    - #pc04 (ABOUT)
+    - #pc05 (PIANO TUNER)
+    - #pc06 (CONTACT)
+  -->
+</urlset>

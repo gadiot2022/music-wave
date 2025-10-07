@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<!--
+  ═══════════════════════════════════════════════════════════════
+  Music Wave - ピアノ調律・メンテナンス
+  ═══════════════════════════════════════════════════════════════
+
+  GitHub Pages デプロイ版
+
+  【セキュリティ対策状況】
+  ✓ jQuery脆弱性対策：バニラJavaScriptに置き換え済み
+  ✓ Referrer-Policy：HTML meta tagで設定済み
+  ✓ HTTPS：GitHub Pagesで自動対応
+
+  【さらなるセキュリティ強化（オプション）】
+
+  GitHub PagesではカスタムHTTPヘッダーを直接設定できません。
+  より強固なセキュリティが必要な場合は、Cloudflare経由でのデプロイを推奨します。
+
+  Cloudflareでの設定方法：
+  1. Cloudflareアカウント作成（無料プランで可）
+  2. ドメインをCloudflareに登録
+  3. Transform Rules > Modify Response Header で以下を追加：
+
+     - Content-Security-Policy:
+       default-src 'self'; script-src 'self' 'unsafe-inline';
+       style-src 'self' 'unsafe-inline';
+       img-src 'self' https://a-9.sakura.ne.jp data:;
+       font-src 'self'; frame-ancestors 'none';
+
+     - X-Frame-Options: DENY
+     - X-Content-Type-Options: nosniff
+     - Permissions-Policy: geolocation=(), microphone=(), camera=()
+     - Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+  【パフォーマンス最適化】
+  Cloudflareを使用すると以下の追加メリット：
+  - 自動画像最適化
+  - グローバルCDN
+  - DDoS保護
+  - 無料SSL証明書
+
+  詳細: https://developers.cloudflare.com/pages/
+  ═══════════════════════════════════════════════════════════════
+-->
+<html class="no-js" lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <link
+      rel="apple-touch-icon"
+      href="https://a-9.sakura.ne.jp/mw/images/webclip.png"
+    />
+    <title>ピアノ調律・メンテナンス | Music Wave | 東京都内23区対応</title>
+    <!-- TODO: faviconのパスを正しい場所に修正してください -->
+    <link
+      rel="shortcut icon"
+      type="image/favicon.png"
+      href="../image/favicon.png"
+    />
+    <meta
+      name="keywords"
+      content="musicwave,ピアノ 調律,調律 料金,調律 東京,都内,23区,品川区,ミュージックウェーブ,ピアノの調律及びメンテナンス全般,藤井愛,整調,整音,修理,コンサート調律"
+    />
+    <meta
+      name="description"
+      content="東京都品川区のピアノ調律専門店Music Wave。調律・整調・整音・修理等、ピアノメンテナンス全般を承ります。23区内対応。経験豊富な調律師が大切なピアノを心を込めて調律いたします。コンサート立会いも対応可。"
+    />
+
+    <!-- TODO: サイトの正しいURLに変更してください -->
+    <link rel="canonical" href="https://musicwave.jpn.com/" />
+
+    <!-- Open Graph Protocol (OGP) for Social Media -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Music Wave" />
+    <meta
+      property="og:title"
+      content="ピアノ調律・メンテナンス | Music Wave | 東京都内23区対応"
+    />
+    <meta
+      property="og:description"
+      content="東京都品川区のピアノ調律専門店Music Wave。調律・整調・整音・修理等、ピアノメンテナンス全般を承ります。23区内対応。経験豊富な調律師が大切なピアノを心を込めて調律いたします。"
+    />
+    <!-- TODO: サイトの正しいURLに変更してください -->
+    <meta property="og:url" content="https://musicwave.jpn.com/" />
+    <!-- TODO: OGP用の画像（1200x630px推奨）を作成してパスを指定してください -->
+    <!-- <meta property="og:image" content="https://musicwave.jpn.com/images/ogp.jpg" /> -->
+    <meta property="og:locale" content="ja_JP" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="ピアノ調律・メンテナンス | Music Wave | 東京都内23区対応"
+    />
+    <meta
+      name="twitter:description"
+      content="東京都品川区のピアノ調律専門店Music Wave。調律・整調・整音・修理等、ピアノメンテナンス全般を承ります。23区内対応。"
+    />
+    <!-- TODO: Twitter Card用の画像（1200x600px推奨）を作成してパスを指定してください -->
+    <!-- <meta name="twitter:image" content="https://musicwave.jpn.com/images/twitter-card.jpg" /> -->
+
+    <!-- Structured Data (JSON-LD) for Google -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Music Wave",
+        "image": "https://a-9.sakura.ne.jp/mw/images/webclip.png",
+        "description": "東京都品川区のピアノ調律専門店。調律・整調・整音・修理等、ピアノメンテナンス全般を承ります。",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "平塚2-20-3",
+          "addressLocality": "品川区",
+          "addressRegion": "東京都",
+          "postalCode": "",
+          "addressCountry": "JP"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 35.6094,
+          "longitude": 139.7026
+        },
+        "telephone": "+81-3-6541-3529",
+        "faxNumber": "+81-3-6800-3017",
+        "email": "info@musicwave.jpn.com",
+        "url": "https://musicwave.jpn.com/",
+        "priceRange": "¥10,500 - ¥50,000",
+        "areaServed": {
+          "@type": "City",
+          "name": "東京23区"
+        },
+        "serviceType": [
+          "ピアノ調律",
+          "ピアノ整調",
+          "ピアノ整音",
+          "ピアノ修理",
+          "コンサート立会い",
+          "クリーニング"
+        ],
+        "founder": {
+          "@type": "Person",
+          "name": "藤井 愛"
+        },
+        "foundingDate": "2013-11"
+      }
+    </script>
+
+    <!--JS-->
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+          anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var href = this.getAttribute("href");
+            var target =
+              href === "#" || href === ""
+                ? document.documentElement
+                : document.querySelector(href);
+            if (target) {
+              var position = target.offsetTop;
+              window.scrollTo({
+                top: position,
+                behavior: "smooth",
+              });
+            }
+          });
+        });
+
+        // Side icon hover effects
+        document.querySelectorAll(".side img").forEach(function (img) {
+          img.addEventListener("mouseenter", function () {
+            this.src = this.src.replace(".png", "-1.png");
+          });
+          img.addEventListener("mouseleave", function () {
+            this.src = this.src.replace("-1.png", ".png");
+          });
+        });
+      });
+    </script>
+
+    <link rel="stylesheet" type="text/css" href="css/screen.css" media="all" />
+
+    <style>
+      body {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        background-color: #ffffff;
+      }
+      img {
+        vertical-align: bottom;
+        max-width: 100%;
+        height: auto;
+      }
+      .alpha a:hover img {
+        opacity: 0.7;
+        filter: alpha(opacity=70);
+        -ms-filter: "alpha(opacity=70)";
+      }
+
+      /* Header */
+      .header {
+        position: absolute;
+        top: 0px;
+        width: 100%;
+        background-color: #ffffff;
+        float: left;
+      }
+
+      /* Icon Navigation */
+      .icon {
+        width: 100%;
+        background-image: url("image/.png");
+        background-size: 100%;
+        background-repeat: no-repeat;
+        text-align: center;
+        padding: 0;
+        margin: 0 0 40px 0;
+        line-height: 0;
+      }
+      .icon-img {
+        width: 10%;
+        height: 150px;
+        object-fit: contain;
+        margin-right: 0.3%;
+        margin-top: 0;
+        margin-bottom: 0;
+        vertical-align: top;
+        display: inline-block;
+      }
+      .icon-img-last {
+        width: 10%;
+        height: 150px;
+        object-fit: contain;
+        margin-right: 1%;
+        margin-top: 0;
+        margin-bottom: 0;
+        vertical-align: top;
+        display: inline-block;
+      }
+
+      /* Sections */
+      .concept {
+        width: 100%;
+        background-image: url("image/.png");
+        background-size: 100%;
+        background-repeat: no-repeat;
+      }
+      .service {
+        width: 100%;
+        background-image: url("image/sinnen-back.png");
+        background-size: 100%;
+        background-repeat: no-repeat;
+      }
+      .about {
+        width: 100%;
+      }
+      .pianotuner {
+        width: 100%;
+      }
+      .contact {
+        width: 100%;
+      }
+      .foot {
+        width: 100%;
+      }
+
+      /* Side Bar */
+      .side {
+        position: fixed;
+        bottom: 0%;
+        width: 100px;
+        height: 250px;
+        right: 1.5%;
+        text-align: right;
+      }
+      .side-icon {
+        width: 30px;
+        margin-top: 5px;
+      }
+      .side-icon-first {
+        width: 30px;
+      }
+
+      /* Contact Section */
+      .contact-container {
+        text-align: center;
+      }
+      .contact-table {
+        margin: 0 auto;
+        width: 100%;
+        background-image: url("images/ct01.png");
+        background-size: 100% 100%;
+      }
+
+      /* Recruitment Text */
+      .recruitment-text {
+        position: absolute;
+        top: 88%;
+        left: 0;
+        right: 0;
+        text-align: center;
+        font-size: 1.4em;
+      }
+      .recruitment-link {
+        color: #9999ff;
+        text-decoration: underline;
+      }
+
+      /* Full Width Images */
+      .full-width {
+        width: 100%;
+      }
+
+      /* Screen Reader Only */
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border-width: 0;
+      }
+
+      /* Spacing */
+      .spacing-small {
+        margin-bottom: 20px;
+      }
+      .spacing-medium {
+        margin-bottom: 40px;
+      }
+      .spacing-large {
+        margin-bottom: 80px;
+      }
+
+      /* Z-index */
+      .z-index-3 {
+        z-index: 3;
+      }
+
+      /* Position Relative */
+      .position-relative {
+        position: relative;
+      }
+
+      /* Margin Adjustments */
+      .margin-top-negative {
+        margin-top: -1.2%;
+      }
+      .margin-bottom-negative {
+        margin-bottom: -1.2%;
+      }
+
+      /* Scrolling Animation */
+      #container {
+        width: 100%;
+        overflow: hidden;
+        position: relative;
+      }
+
+      #loopslider {
+        display: flex;
+        width: max-content;
+        animation: scroll 60s linear infinite;
+      }
+
+      #loopslider img {
+        height: 500px;
+        width: auto;
+        max-width: none;
+        display: block;
+      }
+
+      @keyframes scroll {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* Responsive - Mobile */
+      @media screen and (max-width: 768px) {
+        .recruitment-text {
+          top: 85%;
+          font-size: 0.6em;
+        }
+
+        #loopslider img {
+          height: 250px;
+          width: auto;
+        }
+
+        .icon-img,
+        .icon-img-last {
+          height: 20px;
+        }
+      }
+
+      @media screen and (max-width: 480px) {
+        .recruitment-text {
+          top: 82%;
+          font-size: 0.5em;
+        }
+
+        #loopslider img {
+          height: 150px;
+          width: auto;
+        }
+
+        .icon-img,
+        .icon-img-last {
+          height: 12px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1 class="sr-only">Music Wave - ピアノ調律・メンテナンス</h1>
+
+    <!--HEADER-->
+    <header>
+      <img
+        src="images/header.png"
+        class="full-width spacing-medium"
+        id="pc01"
+        alt="Music Wave ヘッダー"
+        width="1920"
+        height="400"
+      />
+    </header>
+
+    <!--HEADER Icon-->
+    <nav aria-label="メインナビゲーション">
+      <div class="alpha">
+        <div class="icon">
+          <a href="#pc01"
+            ><img
+              src="images/icon001.png"
+              class="icon-img"
+              alt="HOME"
+              width="192"
+              height="100"
+          /></a>
+          <a href="#pc02"
+            ><img
+              src="images/icon002.png"
+              class="icon-img"
+              alt="CONCEPT"
+              width="192"
+              height="100"
+          /></a>
+          <a href="#pc03"
+            ><img
+              src="images/icon003.png"
+              class="icon-img"
+              alt="SERVICE"
+              width="192"
+              height="100"
+          /></a>
+          <a href="#pc04"
+            ><img
+              src="images/icon004.png"
+              class="icon-img"
+              alt="ABOUT"
+              width="192"
+              height="100"
+          /></a>
+          <a href="#pc05"
+            ><img
+              src="images/icon005.png"
+              class="icon-img-last"
+              alt="PIANO TUNER"
+              width="192"
+              height="100"
+          /></a>
+          <a href="#pc06"
+            ><img
+              src="images/icon006.png"
+              class="icon-img"
+              alt="CONTACT"
+              width="192"
+              height="100"
+          /></a>
+        </div>
+      </div>
+    </nav>
+
+    <!--slide show-->
+    <main>
+      <div id="container">
+        <div id="loopslider">
+          <img src="images/s01.jpg" alt="スライド1" width="1624" height="600" />
+          <img src="images/s02.jpg" alt="スライド2" width="1624" height="600" />
+          <img src="images/s03.jpg" alt="スライド3" width="1624" height="600" />
+          <img src="images/s01.jpg" alt="スライド1" width="1624" height="600" />
+          <img src="images/s02.jpg" alt="スライド2" width="1624" height="600" />
+          <img src="images/s03.jpg" alt="スライド3" width="1624" height="600" />
+        </div>
+      </div>
+
+      <!--Concept-->
+      <section class="concept" id="concept">
+        <h2 class="sr-only">コンセプト</h2>
+        <img
+          src="images/c01.png"
+          class="full-width"
+          id="pc02"
+          alt="「音」は すべて の はじまり
+美しい音楽。人々が酔いしれる一時。
+感動を巻き起こす、その瞬間。
+大事な場面で活躍するピアノを、心を込めて調律いたします。
+大切にされているピアノに触れるのは、私たちにとっても幸せな瞬間です。
+音楽で多くの人に幸せな気持ちを届けたいと強く思っています。"
+          width="1920"
+          height="800"
+        />
+        <img
+          src="images/c02.png"
+          class="full-width"
+          alt="その一つ一つを作り出すのは「音」なのではないでしょうか。
+ピアニストが奏で、舞台がその音色を観客へ届ける。
+私たち調律師は、その瞬間に誰もが耳にする「音」を支えています。"
+          width="1920"
+          height="600"
+        />
+        <img
+          src="images/c03.png"
+          class="full-width"
+          alt="ピアニストが持つその才能と技術は、音を響かせ、美しい音楽を奏でます。
+調律師はその舞台には立たない存在です。
+しかし、その空間に現れる音色には調律師の技術も共に流れている事を、
+私たちは誇りに思うのです。"
+          width="1920"
+          height="600"
+        />
+        <img
+          src="images/lain01.png"
+          class="full-width"
+          alt="区切り線"
+          width="1920"
+          height="100"
+        />
+      </section>
+
+      <!--Service-->
+      <section class="service" id="service">
+        <h2 class="sr-only">サービス内容</h2>
+        <img
+          src="images/sv01.png"
+          class="full-width"
+          id="pc03"
+          alt="ピアノは日々の使用に加え、湿度や温度の影響を大きく受けています。
+弦の下に位置する響板(音を振動・増幅させる働き)は膨張と収縮を繰り返し
+弦に伝わる圧力が変わる為、音律は狂います。その音律を整えるのが調律です。
+定期調律には定期点検の意味も有り、各部品に不具合がないかチェックも行います。
+それにより大きな故障に至る前に不具合を改善する事が出来ます。"
+          width="1920"
+          height="800"
+        />
+        <img
+          src="images/sv02.png"
+          class="full-width"
+          alt="グランドピアノ ￥10,500 PREMIUM アップライトピアノ ￥12,600 グランドピアノ ￥14,700 スタイルウェイ ￥14,700 フルコン ￥14,700 スタイルウェイフルコン ￥14,700"
+          width="1920"
+          height="600"
+        />
+        <img
+          src="images/sv03.png"
+          class="full-width"
+          alt="整調 環境の影響を受けるのは調律だけでなく、内部の打弦機構(アクション)も同じです。湿気・乾燥・経年変化などにより各部品の動きに変化が生じ、弾き心地に影響が出てきます。ところが日々少しずつズレていくピアノに慣れてしまい、その変化に気付いた頃には、既に修理が必要なほど重症化している事が多々あります。2〜3年毎にアクションの動きを整え直すのが理想です。アップライトピアノ ￥5,000〜￥30,000 ※全行程の場合、半日は必要になります。グランドピアノ ￥5,000〜￥50,000 ※全行程の場合、一日掛かります"
+          width="1920"
+          height="800"
+        />
+        <img
+          src="images/sv04.png"
+          class="full-width"
+          alt="整音 ハンマーで弦を打つ事によりピアノは音を出す事が出来ます。長年使用するとハンマーフェルトの弦の当たる部分に溝が出来て硬化し、音色が硬くなります。その為、良く使う音とそうでない音とでは音色のムラが生まれます。フェルトを削って溝を消したりフェルトに針を刺して空気を含ませたりして、音色を統一し、音楽表現の出来る音を作ります。"
+          width="1920"
+          height="600"
+        />
+        <img
+          src="images/sv05.png"
+          class="full-width"
+          alt="ただし、音色に影響を与える調律・整調・修理がなされた上での作業です。アップライトピアノ グランドピアノ共に ￥5,000〜￥30,000 ※全行程の場合、一日掛かります 修理 見積費用 ￥3,000"
+          width="1920"
+          height="600"
+        />
+        <img
+          src="images/sv06.png"
+          class="full-width"
+          alt="サービス詳細"
+          width="1920"
+          height="400"
+        />
+        <img
+          src="images/sv07.png"
+          class="full-width"
+          alt="コンサート・発表会などの立会い一日につき ￥3,000 クリーニング ￥10,000 ピアノ購入同行サービス ￥3,000"
+          width="1920"
+          height="400"
+        />
+        <img
+          src="images/lain01.png"
+          class="full-width"
+          alt="区切り線"
+          width="1920"
+          height="100"
+        />
+      </section>
+
+      <!--About-->
+      <section class="about" id="about">
+        <h2 class="sr-only">会社概要</h2>
+        <img
+          src="images/about.png"
+          class="full-width"
+          id="pc04"
+          alt="代表：藤井 愛 設立：2013年 11月 住所：東京都品川区平塚2-20-3 メール：info@musicwave.jpn.com 事業内容：調律及びメンテナンス業務、音楽イベントの企画立案、運営、出張演奏サービス"
+          width="1920"
+          height="600"
+        />
+        <img
+          src="images/lain01.png"
+          class="full-width"
+          alt="区切り線"
+          width="1920"
+          height="100"
+        />
+      </section>
+
+      <!--Pianotuner-->
+      <section class="z-index-3" id="pianotuner">
+        <h2 class="sr-only">ピアノ調律師紹介・採用情報</h2>
+        <div class="pianotuner">
+          <div class="position-relative">
+            <img
+              src="images/pr01.png"
+              class="full-width margin-top-negative"
+              id="pc05"
+              alt="藤井 愛,山本 真美,馬田 枝実"
+              width="1920"
+              height="600"
+            />
+            <img
+              src="images/pr02.png"
+              class="full-width"
+              alt="職種：調律師 業務形態：ピアノの調律及びメンテナンス全般 雇用形態：嘱託契約 報酬：調律費用の50％～70％ 福利厚生：交通費全額支給、販売成功報酬 等 勤務先：主に23区 採用希望の方は履歴書、職務経歴書をご郵送ください。"
+              width="1920"
+              height="800"
+            />
+            <img
+              src="images/pr03.png"
+              class="full-width margin-bottom-negative"
+              alt="採用情報"
+              width="1920"
+              height="400"
+            />
+            <div class="recruitment-text">
+              採用希望の方は<br />
+              履歴書、職務経歴書をご郵送ください。<br />
+              お問い合せは<a href="#pc06" class="recruitment-link">こちら</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!--Contact-->
+      <section id="contact">
+        <h2 class="sr-only">お問い合わせ</h2>
+        <img
+          src="images/lain01.png"
+          class="full-width"
+          id="pc06"
+          alt="区切り線"
+          width="1920"
+          height="100"
+        />
+
+        <div class="contact-container">
+          <div class="contact-table">
+            <div class="spacing-medium"></div>
+            <img
+              src="images/ct-01.png"
+              class="full-width"
+              alt="電話：03-6541-3529 FAX：03-6800-3017 MAIL：info@musicwave.jpn.com"
+              width="1920"
+              height="200"
+            />
+            <img
+              src="images/rc-00.png"
+              class="full-width spacing-medium"
+              alt="お問い合わせフォーム"
+              width="1920"
+              height="100"
+            />
+          </div>
+        </div>
+
+        <div class="spacing-large"></div>
+      </section>
+    </main>
+
+    <!--Footer-->
+    <footer class="foot">
+      <img
+        src="images/footer.png"
+        class="full-width"
+        alt="フッター"
+        width="1920"
+        height="200"
+      />
+    </footer>
+
+    <!--SIDE BAR-->
+    <aside class="side" aria-label="サイドナビゲーション">
+      <a href="#pc01">
+        <img
+          src="images/ten001.png"
+          class="side-icon-first"
+          alt="HOME"
+          width="30"
+          height="30"
+        /> </a
+      ><br />
+      <a href="#pc02">
+        <img
+          src="images/ten002.png"
+          class="side-icon"
+          alt="CONCEPT"
+          width="30"
+          height="30"
+        /> </a
+      ><br />
+      <a href="#pc03">
+        <img
+          src="images/ten003.png"
+          class="side-icon"
+          alt="SERVICE"
+          width="30"
+          height="30"
+        /> </a
+      ><br />
+      <a href="#pc04">
+        <img
+          src="images/ten004.png"
+          class="side-icon"
+          alt="ABOUT"
+          width="30"
+          height="30"
+        /> </a
+      ><br />
+      <a href="#pc05">
+        <img
+          src="images/ten005.png"
+          class="side-icon"
+          alt="PIANOTUNER"
+          width="30"
+          height="30"
+        /> </a
+      ><br />
+      <a href="#pc06">
+        <img
+          src="images/ten006.png"
+          class="side-icon"
+          alt="CONTACT"
+          width="30"
+          height="30"
+        />
+      </a>
+    </aside>
+  </body>
+</html>
